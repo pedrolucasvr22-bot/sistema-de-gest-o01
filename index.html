@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akássio Auto Center — Sistema de Vendas</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+     LOGIN
+══════════════════════════════════════════════════════ -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">
+      <img src="assets/logo.png" class="logo-icon" style="width:80px;height:80px;object-fit:contain;border-radius:50%;background:transparent;box-shadow:0 0 40px rgba(232,160,32,0.4);animation:pulse 3s ease-in-out infinite;">
+      <h1>Akássio Auto Center</h1>
+      <p>Sistema de Gestão</p>
+    </div>
+    <div class="login-form">
+      <div class="field">
+        <label>Usuário</label>
+        <input type="text" id="login-usuario" placeholder="Digite seu usuário" autocomplete="username">
+      </div>
+      <div class="field">
+        <label>Senha</label>
+        <input type="password" id="login-senha" placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <button class="btn-login" id="btn-login">Entrar</button>
+      <div class="login-error" id="login-error"></div>
+      <div style="margin-top:16px;text-align:center;font-size:11px;color:var(--text-muted)">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     APP
+══════════════════════════════════════════════════════ -->
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <img src="assets/logo.png" class="s-icon" style="width:40px;height:40px;object-fit:contain;border-radius:10px;background:transparent;">
+      <div class="s-text">
+        <h2>Akássio</h2>
+        <span>Auto Center</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section">Padr
+        <div class="nav-section-title">Geral</div>
+        <div class="nav-item active" data-page="dashboard">
+          <span class="nav-icon">📊</span> Dashboard
+        </div>
+        <div class="nav-item" data-page="vendas">
+          <span class="nav-icon">🛒</span> Vendas
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Financeiro</div>
+        <div class="nav-item" data-page="caixa">
+          <span class="nav-icon">💰</span> Caixa Livre
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Cadastros</div>
+        <div class="nav-item" data-page="estoque">
+          <span class="nav-icon">📦</span> Estoque
+        </div>
+        <div class="nav-item" data-page="fornecedores">
+          <span class="nav-icon">🏭</span> Fornecedores
+        </div>
+        <div class="nav-item" data-page="usuarios">
+          <span class="nav-icon">👤</span> Usuários
+        </div>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-badge">
+        <div class="user-avatar">A</div>
+        <div class="user-info">
+          <div class="u-name">Administrador</div>
+          <div class="u-role">Perfil</div>
+        </div>
+        <button class="logout-btn" id="btn-logout" title="Sair">⏻</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <h2>Dashboard</h2>
+        <p>Visão geral do sistema</p>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-date" id="topbar-clock">--/--/---- --:--:--</div>
+      </div>
+    </header>
+
+    <!-- PAGES -->
+    <main class="page-content">
+
+      <!-- ─── DASHBOARD ─── -->
+      <div class="page active" id="page-dashboard">
+        <div class="kpi-grid">
+          <div class="kpi-card green">
+            <div class="kpi-label">Total de Vendas</div>
+            <div class="kpi-value" id="kpi-vendas">R$ 0,00</div>
+            <div class="kpi-sub">Todas as vendas</div>
+            <div class="kpi-icon">💰</div>
+          </div>
+          <div class="kpi-card yellow">
+            <div class="kpi-label">Saldo em Caixa</div>
+            <div class="kpi-value" id="kpi-caixa">R$ 0,00</div>
+            <div class="kpi-sub">Entrada - Saída</div>
+            <div class="kpi-icon">🏦</div>
+          </div>
+          <div class="kpi-card blue">
+            <div class="kpi-label">Itens em Estoque</div>
+            <div class="kpi-value" id="kpi-estoque">0 itens</div>
+            <div class="kpi-sub">Produtos cadastrados</div>
+            <div class="kpi-icon">📦</div>
+          </div>
+          <div class="kpi-card red">
+            <div class="kpi-label">Alerta de Estoque</div>
+            <div class="kpi-value" id="kpi-alerta">0 itens</div>
+            <div class="kpi-sub">Abaixo do mínimo</div>
+            <div class="kpi-icon">⚠️</div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Últimas Vendas</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>#</th><th>Cliente</th><th>Data</th><th>Total</th><th>Pagamento</th><th>Status</th></tr>
+                </thead>
+                <tbody id="dash-vendas-list"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">⚠ Alertas de Estoque</span>
+            </div>
+            <div class="card-body">
+              <div id="dash-alert-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── CAIXA ─── -->
+      <div class="page" id="page-caixa">
+        <!-- Totais -->
+        <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:20px">
+          <div class="kpi-card green">
+            <div class="kpi-label">Total Entradas</div>
+            <div class="kpi-value" id="caixa-total-entrada">R$ 0,00</div>
+          </div>
+          <div class="kpi-card red">
+            <div class="kpi-label">Total Saídas</div>
+            <div class="kpi-value" id="caixa-total-saida">R$ 0,00</div>
+          </div>
+          <div class="kpi-card yellow">
+            <div class="kpi-label">Saldo Atual</div>
+            <div class="kpi-value" id="caixa-saldo">R$ 0,00</div>
+          </div>
+        </div>
+
+        <div class="caixa-grid">
+          <!-- Calculadora -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">🧮 Calculadora</span>
+              <button class="btn btn-outline btn-sm" onclick="Caixa.usarCalc()">Usar Valor →</button>
+            </div>
+            <div class="card-body">
+              <div class="calc-display-wrap">
+                <div class="calc-display" id="calc-display">0</div>
+              </div>
+              <div class="calc-grid">
+                <button class="calc-btn clear" onclick="Caixa.calcPress('C')">C</button>
+                <button class="calc-btn op" onclick="Caixa.calcPress('⌫')">⌫</button>
+                <button class="calc-btn op" onclick="Caixa.calcPress('%')">%</button>
+                <button class="calc-btn op" onclick="Caixa.calcPress('÷')">÷</button>
+
+                <button class="calc-btn" onclick="Caixa.calcPress('7')">7</button>
+                <button class="calc-btn" onclick="Caixa.calcPress('8')">8</button>
+                <button class="calc-btn" onclick="Caixa.calcPress('9')">9</button>
+                <button class="calc-btn op" onclick="Caixa.calcPress('×')">×</button>
+
+                <button class="calc-btn" onclick="Caixa.calcPress('4')">4</button>
+                <button class="calc-btn" onclick="Caixa.calcPress('5')">5</button>
+                <button class="calc-btn" onclick="Caixa.calcPress('6')">6</button>
+                <button class="calc-btn op" onclick="Caixa.calcPress('-')">−</button>
+
+                <button class="calc-btn" onclick="Caixa.calcPress('1')">1</button>
+                <button class="calc-btn" onclick="Caixa.calcPress('2')">2</button>
+                <button class="calc-btn" onclick="Caixa.calcPress('3')">3</button>
+                <button class="calc-btn op" onclick="Caixa.calcPress('+')">+</button>
+
+                <button class="calc-btn zero" onclick="Caixa.calcPress('0')">0</button>
+                <button class="calc-btn" onclick="Caixa.calcPress('.')">.</button>
+                <button class="calc-btn eq" onclick="Caixa.calcPress('=')">=</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lançamento -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">💸 Lançar Movimento</span>
+            </div>
+            <div class="card-body">
+              <div class="form-grid full" style="gap:14px">
+                <div class="field-group">
+                  <label>Descrição *</label>
+                  <input type="text" id="caixa-desc" placeholder="Ex: Compra de peças, Pagamento fornecedor...">
+                </div>
+                <div class="field-group">
+                  <label>Valor (R$) *</label>
+                  <input type="number" id="caixa-valor" placeholder="0,00" step="0.01" min="0">
+                </div>
+              </div>
+              <div class="flow-btns" style="margin-top:20px">
+                <button class="btn btn-success" onclick="Caixa.registrarMovimento('entrada')" style="font-size:13px;padding:14px">
+                  ↑ Registrar Entrada
+                </button>
+                <button class="btn btn-danger" onclick="Caixa.registrarMovimento('saida')" style="font-size:13px;padding:14px">
+                  ↓ Registrar Saída
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Histórico -->
+        <div class="card" style="margin-top:20px">
+          <div class="card-header">
+            <span class="card-title">📋 Histórico de Movimentos</span>
+          </div>
+          <div class="card-body">
+            <div id="caixa-movimentos"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── VENDAS ─── -->
+      <div class="page" id="page-vendas">
+        <div class="search-bar">
+          <div class="search-input-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Buscar por cliente ou número..." oninput="Vendas.filtro=this.value;Vendas.renderTabela()">
+          </div>
+          <button class="btn btn-primary" onclick="Vendas.abrirNovaVenda()">+ Nova Venda</button>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>#</th><th>Cliente</th><th>Data</th><th>Itens</th><th>Total</th><th>Pagamento</th><th>Status</th><th>Ações</th></tr>
+              </thead>
+              <tbody id="vendas-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── ESTOQUE ─── -->
+      <div class="page" id="page-estoque">
+        <div class="search-bar">
+          <div class="search-input-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Buscar por nome, código ou categoria..." oninput="Estoque.filtro=this.value;Estoque.renderTabela()">
+          </div>
+          <button class="btn btn-primary" onclick="Estoque.abrirModal()">+ Novo Item</button>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Código</th><th>Nome</th><th>Categoria</th><th>Qtd</th><th>Mín.</th><th>Custo</th><th>Preço</th><th>Status</th><th>Ações</th></tr>
+              </thead>
+              <tbody id="estoque-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── FORNECEDORES ─── -->
+      <div class="page" id="page-fornecedores">
+        <div class="search-bar">
+          <div class="search-input-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Buscar fornecedor..." oninput="Fornecedores.filtro=this.value;Fornecedores.renderTabela()">
+          </div>
+          <button class="btn btn-primary" onclick="Fornecedores.abrirModal()">+ Novo Fornecedor</button>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Nome</th><th>Contato</th><th>Telefone</th><th>E-mail</th><th>CNPJ</th><th>Categoria</th><th>Status</th><th>Ações</th></tr>
+              </thead>
+              <tbody id="forn-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── USUÁRIOS ─── -->
+      <div class="page" id="page-usuarios">
+        <div class="search-bar" style="justify-content:flex-end">
+          <button class="btn btn-primary" onclick="Usuarios.abrirModal()">+ Novo Usuário</button>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Nome</th><th>Usuário</th><th>Perfil</th><th>Status</th><th>Ações</th></tr>
+              </thead>
+              <tbody id="usuarios-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div><!-- /.main-content -->
+</div><!-- /#app -->
+
+<!-- ══════════════════════════════════════════════════════
+     MODAIS
+══════════════════════════════════════════════════════ -->
+
+<!-- Modal Nova Venda -->
+<div class="modal-overlay" id="modal-nova-venda">
+  <div class="modal" style="width:680px">
+    <div class="modal-header">
+      <span class="modal-title">🛒 Nova Venda</span>
+      <button class="modal-close" onclick="document.getElementById('modal-nova-venda').classList.remove('open')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid" style="margin-bottom:20px">
+        <div class="field-group">
+          <label>Cliente *</label>
+          <input type="text" id="venda-cliente" placeholder="Nome do cliente">
+        </div>
+        <div class="field-group">
+          <label>Forma de Pagamento</label>
+          <select id="venda-pagamento">
+            <option>Dinheiro</option>
+            <option>Cartão</option>
+            <option>Pix</option>
+            <option>Boleto</option>
+            <option>Fiado</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:flex-end;margin-bottom:16px">
+        <div class="field-group" style="flex:2">
+          <label>Item</label>
+          <select id="venda-item-sel">
+            <option value="">Selecionar item do estoque...</option>
+          </select>
+        </div>
+        <div class="field-group" style="flex:1">
+          <label>Qtd</label>
+          <input type="number" id="venda-item-qty" value="1" min="1">
+        </div>
+        <button class="btn btn-outline" onclick="Vendas.adicionarItem()">+ Adicionar</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>Qtd</th><th>Unit.</th><th>Total</th><th></th></tr></thead>
+          <tbody id="carrinho-tbody"></tbody>
+        </table>
+      </div>
+      <div style="text-align:right;margin-top:14px;font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;color:var(--accent)">
+        Total: <span id="carrinho-total">R$ 0,00</span>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="document.getElementById('modal-nova-venda').classList.remove('open')">Cancelar</button>
+      <button class="btn btn-primary" onclick="Vendas.finalizarVenda()">✅ Finalizar Venda</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Detalhes Venda -->
+<div class="modal-overlay" id="modal-detalhes">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">📄 Detalhes da Venda</span>
+      <button class="modal-close" onclick="document.getElementById('modal-detalhes').classList.remove('open')">✕</button>
+    </div>
+    <div class="modal-body" id="modal-detalhes-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="document.getElementById('modal-detalhes').classList.remove('open')">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Estoque -->
+<div class="modal-overlay" id="modal-estoque">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-estoque-title">Novo Item</span>
+      <button class="modal-close" onclick="document.getElementById('modal-estoque').classList.remove('open')">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="form-estoque" onsubmit="return false">
+        <div class="form-grid" style="margin-bottom:14px">
+          <div class="field-group">
+            <label>Código *</label>
+            <input type="text" id="item-codigo" placeholder="Ex: FLT-001">
+          </div>
+          <div class="field-group">
+            <label>Nome *</label>
+            <input type="text" id="item-nome" placeholder="Nome do item">
+          </div>
+          <div class="field-group">
+            <label>Categoria *</label>
+            <input type="text" id="item-categoria" placeholder="Ex: Filtros, Freios...">
+          </div>
+          <div class="field-group">
+            <label>Unidade</label>
+            <select id="item-unidade">
+              <option value="un">Unidade (un)</option>
+              <option value="jg">Jogo (jg)</option>
+              <option value="L">Litro (L)</option>
+              <option value="kg">Kg</option>
+              <option value="m">Metro (m)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Quantidade *</label>
+            <input type="number" id="item-quantidade" min="0" placeholder="0">
+          </div>
+          <div class="field-group">
+            <label>Estoque Mínimo</label>
+            <input type="number" id="item-min" min="0" placeholder="0">
+          </div>
+          <div class="field-group">
+            <label>Custo (R$)</label>
+            <input type="number" id="item-custo" step="0.01" min="0" placeholder="0,00">
+          </div>
+          <div class="field-group">
+            <label>Preço de Venda (R$) *</label>
+            <input type="number" id="item-preco" step="0.01" min="0" placeholder="0,00">
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Fornecedor</label>
+          <select id="item-fornecedor"></select>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="document.getElementById('modal-estoque').classList.remove('open')">Cancelar</button>
+      <button class="btn btn-primary" onclick="Estoque.salvar()">💾 Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Fornecedor -->
+<div class="modal-overlay" id="modal-fornecedor">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-forn-title">Novo Fornecedor</span>
+      <button class="modal-close" onclick="document.getElementById('modal-fornecedor').classList.remove('open')">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="form-fornecedor" onsubmit="return false">
+        <div class="form-grid" style="margin-bottom:14px">
+          <div class="field-group">
+            <label>Empresa *</label>
+            <input type="text" id="forn-nome" placeholder="Nome da empresa">
+          </div>
+          <div class="field-group">
+            <label>Contato *</label>
+            <input type="text" id="forn-contato" placeholder="Nome do contato">
+          </div>
+          <div class="field-group">
+            <label>Telefone</label>
+            <input type="text" id="forn-telefone" placeholder="(00) 00000-0000">
+          </div>
+          <div class="field-group">
+            <label>E-mail</label>
+            <input type="email" id="forn-email" placeholder="email@exemplo.com">
+          </div>
+          <div class="field-group">
+            <label>CNPJ</label>
+            <input type="text" id="forn-cnpj" placeholder="00.000.000/0001-00">
+          </div>
+          <div class="field-group">
+            <label>Categoria</label>
+            <input type="text" id="forn-categoria" placeholder="Ex: Peças, Lubrificantes...">
+          </div>
+          <div class="field-group">
+            <label>Status</label>
+            <select id="forn-ativo">
+              <option value="1">Ativo</option>
+              <option value="0">Inativo</option>
+            </select>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="document.getElementById('modal-fornecedor').classList.remove('open')">Cancelar</button>
+      <button class="btn btn-primary" onclick="Fornecedores.salvar()">💾 Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Usuário -->
+<div class="modal-overlay" id="modal-usuario">
+  <div class="modal" style="width:440px">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-usr-title">Novo Usuário</span>
+      <button class="modal-close" onclick="document.getElementById('modal-usuario').classList.remove('open')">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="form-usuario" onsubmit="return false">
+        <div class="form-grid full" style="gap:14px">
+          <div class="field-group">
+            <label>Nome completo *</label>
+            <input type="text" id="usr-nome" placeholder="Nome do usuário">
+          </div>
+          <div class="field-group">
+            <label>Login *</label>
+            <input type="text" id="usr-usuario" placeholder="usuário de acesso">
+          </div>
+          <div class="field-group">
+            <label>Senha (deixe em branco para manter)</label>
+            <input type="password" id="usr-senha" placeholder="••••••••">
+          </div>
+          <div class="field-group">
+            <label>Perfil</label>
+            <select id="usr-perfil">
+              <option>Administrador</option>
+              <option>Operador</option>
+              <option>Vendedor</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Status</label>
+            <select id="usr-ativo">
+              <option value="1">Ativo</option>
+              <option value="0">Inativo</option>
+            </select>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="document.getElementById('modal-usuario').classList.remove('open')">Cancelar</button>
+      <button class="btn btn-primary" onclick="Usuarios.salvar()">💾 Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     TOAST CONTAINER
+══════════════════════════════════════════════════════ -->
+<div class="toast-container"></div>
+
+<!-- ══════════════════════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════════════════════ -->
+<script src="js/app.js"></script>
+<script src="js/modules.js"></script>
+<script src="js/crud.js"></script>
+
+<script>
+  // Popular select de itens no modal de vendas
+  document.getElementById('modal-nova-venda').addEventListener('click', function() {
+    const sel = document.getElementById('venda-item-sel');
+    if (sel.options.length <= 1) {
+      APP.data.estoque.forEach(i => {
+        const opt = document.createElement('option');
+        opt.value = i.id;
+        opt.textContent = `${i.nome} — ${Utils.formatMoney(i.preco)} (${i.quantidade} em estoque)`;
+        sel.appendChild(opt);
+      });
+    }
+  });
+
+  // Fechar modais clicando no overlay
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === this) this.classList.remove('open');
+    });
+  });
+</script>
+
+</body>
+</html>
